@@ -1,0 +1,24 @@
+scan_settings:
+  timeout: 3
+  user_agent: "VSC-Scanner/1.0 (SOC-Security-Audit)"
+  concurrency: 10
+
+targets:
+  - "10.0.0.0/24"
+  - "172.16.50.0/24"
+
+kev_feed_url: "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+
+signatures:
+  zyxel:
+    ports: [443, 80, 22]
+    headers: ["Zyxel", "ZyWALL"]
+    cves: ["CVE-2020-29583"]
+  manageengine_sdp:
+    ports: [8080, 443]
+    paths: ["/scripts/login.js"]
+    cves: ["CVE-2019-8394"]
+  manageengine_dc:
+    ports: [8020, 8443]
+    paths: ["/isDesktopCentral.js"]
+    cves: ["CVE-2020-10189"]
